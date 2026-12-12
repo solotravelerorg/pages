@@ -1,0 +1,60 @@
+---
+layout: default
+---
+
+<section class="st-subpage-hero">
+  <div class="st-container">
+    <nav class="st-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Pages Directory</a> &rsaquo;
+      <a href="{{ '/collections/' | relative_url }}">{{ page.collection_label }}</a>
+    </nav>
+    <div class="st-page-badges">
+      <span class="st-pill-badge badge-sky">{{ page.collection_label }}</span>
+      {% if page.region %}<span class="st-pill-badge badge-neutral">{{ page.region }}</span>{% endif %}
+    </div>
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.summary }}</p>
+  </div>
+</section>
+
+<section class="st-directory">
+  <div class="st-container st-landing-layout">
+    <div class="st-landing-main">
+      {% if page.highlights %}
+        <div class="st-highlights-box">
+          <span class="st-kicker-light">AT A GLANCE</span>
+          <ul>
+            {% for item in page.highlights %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <article class="st-prose">
+        {{ content }}
+      </article>
+
+      <div class="st-landing-footer-nav">
+        <a href="{{ '/' | relative_url }}" class="st-card-secondary-cta">&larr; All Curated Pages</a>
+        <a href="{{ site.ecosystem.trips }}" class="st-card-secondary-cta">Explore 0%–15% Solo Trips &rarr;</a>
+      </div>
+    </div>
+
+    <aside class="st-landing-sidebar">
+      <div class="st-sidebar-card">
+        <span class="st-kicker">QUICK SNAPSHOT</span>
+        <dl class="st-meta-dl">
+          <div><dt>Focus</dt><dd>{{ page.collection_label }}</dd></div>
+          {% if page.region %}<div><dt>Region</dt><dd>{{ page.region }}</dd></div>{% endif %}
+          {% if page.best_season %}<div><dt>Best Window</dt><dd>{{ page.best_season }}</dd></div>{% endif %}
+          {% if page.daily_budget %}<div><dt>Typical Solo Spend</dt><dd>{{ page.daily_budget }}</dd></div>{% endif %}
+        </dl>
+
+        {% if page.cta_url %}
+          <a href="{{ page.cta_url }}" class="st-card-cta st-full-btn">{{ page.cta_label }} &rarr;</a>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+---
+layout: default
+title: "Solo Traveler Pages — Curated Destination Briefs & Special Hubs"
+description: "Explore Solo Traveler's evergreen destination landing pages, first-timer launchpads, solo river cruise hubs, and special collections."
+---
+
+<section class="st-hero">
+  <div class="st-hero-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1A8FE3"/>
+          <stop offset="48%" stop-color="#276F9B"/>
+          <stop offset="82%" stop-color="#C86D3B"/>
+          <stop offset="100%" stop-color="#E68A3E"/>
+        </linearGradient>
+        <linearGradient id="dune1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0E2A47"/>
+          <stop offset="55%" stop-color="#263B52"/>
+          <stop offset="100%" stop-color="#6B4226"/>
+        </linearGradient>
+        <linearGradient id="dune2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0A1E36"/>
+          <stop offset="60%" stop-color="#1A2C42"/>
+          <stop offset="100%" stop-color="#4A2C18"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="360" fill="url(#skyGrad)"/>
+      <circle cx="1140" cy="115" r="95" fill="#F6AD55" opacity="0.22"/>
+      <path d="M0,210 Q320,165 680,215 T1440,185 L1440,360 L0,360 Z" fill="url(#dune1)" opacity="0.88"/>
+      <path d="M0,255 Q420,215 860,260 T1440,225 L1440,360 L0,360 Z" fill="url(#dune2)"/>
+      <path d="M0,295 Q540,265 1020,305 T1440,280 L1440,360 L0,360 Z" fill="#08172B"/>
+    </svg>
+  </div>
+
+  <div class="st-container st-hero-content">
+    <h1>Curated hubs, destination briefs &amp; solo travel collections.</h1>
+    <p class="st-hero-sub">Evergreen landing pages connecting you to destination playbooks, budget tools, and verified low-supplement trips.</p>
+
+    <div class="st-hero-actions">
+      <a href="{{ '/p/start-here-solo-travel/' | relative_url }}" class="st-pill-btn st-hero-cta">Open Start Here Hub &rarr;</a>
+      <a href="{{ '/destinations/' | relative_url }}" class="st-hero-secondary">Browse Destination Briefs</a>
+    </div>
+  </div>
+</section>
+
+<section class="st-directory">
+  <div class="st-container">
+    <div class="st-section-bar">
+      <span class="st-kicker">FEATURED COLLECTIONS</span>
+      <a href="{{ '/collections/' | relative_url }}" class="st-link-action">View All Collections &rarr;</a>
+    </div>
+
+    <div class="st-collections-grid">
+      {% for col in site.data.collections %}
+        <article class="st-collection-card">
+          <div class="st-collection-top">
+            <span class="st-pill-badge badge-sky">{{ col.tag }}</span>
+            <span class="st-small">{{ col.items_count }} resources</span>
+          </div>
+          <h2><a href="{{ col.featured_page | relative_url }}">{{ col.title }}</a></h2>
+          <p>{{ col.summary }}</p>
+          <a href="{{ col.featured_page | relative_url }}" class="st-link-action">Open Hub &rarr;</a>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="st-section-bar st-mt-lg">
+      <span class="st-kicker">ALL EVERGREEN PAGES ({{ site.pages | size }})</span>
+      <div class="st-filter-pills" role="tablist">
+        <button type="button" class="st-cat-pill active" data-col="all">All Pages</button>
+        <button type="button" class="st-cat-pill" data-col="first-time-solo">Essential Hub</button>
+        <button type="button" class="st-cat-pill" data-col="destination-briefs">Destinations</button>
+        <button type="button" class="st-cat-pill" data-col="cruises-and-rail">Cruises &amp; Rail</button>
+        <button type="button" class="st-cat-pill" data-col="women-50-plus">50+ Community</button>
+      </div>
+    </div>
+
+    <div class="st-pages-grid" id="pagesGrid">
+      {% for p in site.pages %}
+        <article class="st-page-card" data-col="{{ p.collection_id }}">
+          <div class="st-page-card-top">
+            <span class="st-pill-badge badge-sky">{{ p.collection_label }}</span>
+            <span class="st-small">{{ p.region }}</span>
+          </div>
+
+          <h3 class="st-page-title">
+            <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+          </h3>
+
+          <p class="st-page-summary">{{ p.summary }}</p>
+
+          <div class="st-page-meta-line">
+            <span>{{ p.best_season }}</span>
+            <span>&middot;</span>
+            <span>{{ p.daily_budget }}</span>
+          </div>
+
+          <div class="st-page-card-bottom">
+            <a href="{{ p.url | relative_url }}" class="st-card-cta st-full-btn">Open Page &rarr;</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "first-time-solo",
+    "title": "Start Here: First-Time Solo Travel Hub",
+    "tag": "Essential Hub",
+    "summary": "Everything a new solo traveler needs in one place\u2014destination shortlist, budget planning, safety habits, and verified 0%\u201315% starter tours.",
+    "featured_page": "/p/start-here-solo-travel/",
+    "items_count": 6
+  },
+  {
+    "id": "destination-briefs",
+    "title": "Solo Destination Briefs",
+    "tag": "Destinations",
+    "summary": "Walkable, safe, transit-friendly countries and cities evaluated specifically for solo travelers\u2014including Portugal, Japan, Scotland, and Costa Rica.",
+    "featured_page": "/p/solo-travel-portugal/",
+    "items_count": 4
+  },
+  {
+    "id": "cruises-and-rail",
+    "title": "Solo River Cruises & Scenic Rail",
+    "tag": "Way to Travel",
+    "summary": "Dedicated landing pages comparing single-cabin cruise lines, European river cruise waiver windows, and iconic solo train journeys.",
+    "featured_page": "/p/solo-river-cruises/",
+    "items_count": 3
+  },
+  {
+    "id": "women-50-plus",
+    "title": "Solo Travel Over 50 & Women Traveling Alone",
+    "tag": "Community Focus",
+    "summary": "Pacing, comfort-first accommodation standards, small-group operators, and community connections tailored to mature solo travelers.",
+    "featured_page": "/p/solo-travel-over-50/",
+    "items_count": 3
+  }
+]

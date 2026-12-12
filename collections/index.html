@@ -1,0 +1,49 @@
+---
+layout: default
+title: "Special Collections — Solo Traveler Pages"
+description: "Browse Solo Traveler's thematic collections covering first-time solo travel, destination briefs, river cruising, and 50+ solo travel."
+---
+
+<section class="st-subpage-hero">
+  <div class="st-container">
+    <nav class="st-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Pages Directory</a> &rsaquo;
+      <span>Collections</span>
+    </nav>
+    <h1>Curated Solo Travel Collections</h1>
+    <p>Organized hubs grouping evergreen landing pages, playbooks, and interactive tools around a single theme.</p>
+  </div>
+</section>
+
+<section class="st-directory">
+  <div class="st-container">
+    {% for col in site.data.collections %}
+      <div class="st-topic-section">
+        <div class="st-section-bar">
+          <h2 class="st-topic-heading">{{ col.title }}</h2>
+          <span class="st-pill-badge badge-sky">{{ col.tag }}</span>
+        </div>
+        <p class="st-section-desc">{{ col.summary }}</p>
+        <div class="st-pages-grid">
+          {% for p in site.pages %}
+            {% if p.collection_id == col.id %}
+              <article class="st-page-card">
+                <div class="st-page-card-top">
+                  <span class="st-pill-badge badge-neutral">{{ p.region }}</span>
+                  <span class="st-small">{{ p.daily_budget }}</span>
+                </div>
+                <h3 class="st-page-title">
+                  <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+                </h3>
+                <p class="st-page-summary">{{ p.summary }}</p>
+                <div class="st-page-card-bottom">
+                  <a href="{{ p.url | relative_url }}" class="st-card-cta st-full-btn">Open Page &rarr;</a>
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>

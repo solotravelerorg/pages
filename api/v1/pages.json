@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /api/v1/pages.json
+---
+{
+  "meta": {
+    "source": "Solo Traveler Pages",
+    "url": "https://pages.solotraveler.org/api/v1/pages.json",
+    "pages_count": {{ site.pages | size }},
+    "collections_count": {{ site.data.collections | size }},
+    "updated_at": "{{ site.time | date: '%Y-%m-%d' }}"
+  },
+  "collections": {{ site.data.collections | jsonify }},
+  "pages": [
+    {% for p in site.pages %}
+    {
+      "title": {{ p.title | jsonify }},
+      "url": "{{ site.url }}{{ p.url }}",
+      "collection_id": {{ p.collection_id | jsonify }},
+      "collection_label": {{ p.collection_label | jsonify }},
+      "region": {{ p.region | jsonify }},
+      "best_season": {{ p.best_season | jsonify }},
+      "daily_budget": {{ p.daily_budget | jsonify }},
+      "summary": {{ p.summary | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}

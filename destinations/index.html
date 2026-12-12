@@ -1,0 +1,43 @@
+---
+layout: default
+title: "Solo Destination Briefs — Solo Traveler Pages"
+description: "Destination snapshots with solo pacing, rail logistics, seasonal windows, and daily solo spend benchmarks."
+---
+
+<section class="st-subpage-hero">
+  <div class="st-container">
+    <nav class="st-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Pages Directory</a> &rsaquo;
+      <span>Destinations</span>
+    </nav>
+    <h1>Solo Destination Briefs</h1>
+    <p>Practical country and regional snapshots highlighting solo transit ease, dining culture, and realistic daily budgets.</p>
+  </div>
+</section>
+
+<section class="st-directory">
+  <div class="st-container">
+    <div class="st-pages-grid">
+      {% for p in site.pages %}
+        {% if p.collection_id == "destination-briefs" %}
+          <article class="st-page-card">
+            <div class="st-page-card-top">
+              <span class="st-pill-badge badge-sky">{{ p.region }}</span>
+              <span class="st-small">{{ p.best_season }}</span>
+            </div>
+            <h2 class="st-page-title">
+              <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+            </h2>
+            <p class="st-page-summary">{{ p.summary }}</p>
+            <div class="st-page-meta-line">
+              <span>Typical Solo Budget: <strong>{{ p.daily_budget }}</strong></span>
+            </div>
+            <div class="st-page-card-bottom">
+              <a href="{{ p.url | relative_url }}" class="st-card-cta st-full-btn">Read Destination Brief &rarr;</a>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
